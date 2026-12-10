@@ -24,7 +24,9 @@ exploration_meanplot(
   use_time_since_last_dose = FALSE,
   x_limits = NULL,
   y_limits = NULL,
-  line_type = "default"
+  line_type = "default",
+  xlab = NULL,
+  ylab = NULL
 )
 }
 \arguments{
@@ -79,6 +81,13 @@ Default is \code{NULL} (no limits).}
 
 \item{line_type}{Character; "default" (default), "dose-normalized" to specify lines to
 be normalized by dose amount or "both" to include both normalized and non-normalized lines.}
+
+\item{xlab}{Optional character string for a custom x-axis label.
+Default is \code{NULL} (uses the default label derived from the time variable and its unit).}
+
+\item{ylab}{Optional character string for a custom y-axis label.
+Default is \code{NULL} (uses the default label derived from the concentration variable
+and its unit).}
 }
 \value{
 A \code{ggplot} object representing the mean PK line plot,

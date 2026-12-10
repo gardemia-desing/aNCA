@@ -103,7 +103,9 @@ tab_explore_server <- function(id, pknca_data, extra_group_vars) {
           labels_df = metadata_nca_variables,
           use_time_since_last_dose = individual_inputs()$use_time_since_last_dose,
           palette = individual_inputs()$palette,
-          line_type = individual_inputs()$y_axis_values
+          line_type = individual_inputs()$y_axis_values,
+          xlab = individual_inputs()$xlab,
+          ylab = individual_inputs()$ylab
         ),
         warning = function(w) {
           log_warn(conditionMessage(w))
@@ -143,7 +145,9 @@ tab_explore_server <- function(id, pknca_data, extra_group_vars) {
           threshold_value = mean_inputs()$threshold_value,
           labels_df = metadata_nca_variables,
           use_time_since_last_dose = mean_inputs()$use_time_since_last_dose,
-          line_type = mean_inputs()$y_axis_values
+          line_type = mean_inputs()$y_axis_values,
+          xlab = mean_inputs()$xlab,
+          ylab = mean_inputs()$ylab
         ),
         warning = function(w) {
           log_warn(conditionMessage(w))

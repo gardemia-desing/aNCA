@@ -564,3 +564,29 @@ describe("g_lineplot: color_labels", {
     expect_true(grepl("DOSEA", p$labels$colour))
   })
 })
+
+describe("g_lineplot: custom axis labels", {
+  it("uses custom xlab and ylab when provided", {
+    p <- g_lineplot(
+      data = ind_data,
+      x_var = "NFRLT",
+      y_var = "AVAL",
+      color_by = "USUBJID",
+      xlab = "Nominal Time",
+      ylab = "Analyte Plasma Concentration (ng/mL)"
+    )
+    expect_equal(p$labels$x, "Nominal Time")
+    expect_equal(p$labels$y, "Analyte Plasma Concentration (ng/mL)")
+  })
+
+  it("falls back to default labels when xlab and ylab are NULL", {
+    p <- g_lineplot(
+      data = ind_data,
+      x_var = "NFRLT",
+      y_var = "AVAL",
+      color_by = "USUBJID"
+    )
+    expect_equal(p$labels$x, "NFRLT [hours]")
+    expect_equal(p$labels$y, "AVAL [ng/mL]")
+  })
+})

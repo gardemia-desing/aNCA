@@ -10,6 +10,8 @@ g_lineplot(
   y_var,
   x_unit = NULL,
   y_unit = NULL,
+  xlab = NULL,
+  ylab = NULL,
   color_by,
   color_labels = NULL,
   facet_by = NULL,
@@ -39,6 +41,12 @@ pre-processed by either \code{process_data_individual} or \code{process_data_mea
 \item{x_unit}{Optional character string specifying the column name for the x-axis unit.}
 
 \item{y_unit}{Optional character string specifying the column name for the y-axis unit.}
+
+\item{xlab}{Optional character string for a custom x-axis label.
+Default is \code{NULL} (uses the label derived from \code{x_var} and its unit).}
+
+\item{ylab}{Optional character string for a custom y-axis label.
+Default is \code{NULL} (uses the label derived from \code{y_var} and its unit).}
 
 \item{color_by}{A character vector specifying the column(s) from the original
 dataset that are used to determine the color of the lines and points.}

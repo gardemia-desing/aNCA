@@ -113,6 +113,18 @@ plot_sidebar_ui <- function(id, is_mean_plot = FALSE, extra_ui = NULL) {
       div(style = "flex:1;", numericInput(ns("y_min"), label = "Y Min", value = NULL)),
       div(style = "flex:1;", numericInput(ns("y_max"), label = "Y Max", value = NULL))
     ),
+    textInput(
+      ns("xlab"),
+      "X axis label:",
+      value = "",
+      placeholder = "Leave blank for default"
+    ),
+    textInput(
+      ns("ylab"),
+      "Y axis label:",
+      value = "",
+      placeholder = "Leave blank for default"
+    ),
     # --- Conditional UI Elements ---
     if (is_mean_plot) {
       tagList(
@@ -293,7 +305,19 @@ plot_sidebar_server <- function(id, pknca_data, grouping_vars) {
           ci = input$ci,
           filtering_list = filtering_list(),
           use_time_since_last_dose = input$timescale == "By Dose Profile",
-          y_axis_values = input$y_axis_values
+          y_axis_values = input$y_axis_values,
+          xlab = if (!is.null(input$xlab) &&
+            isTRUE(nzchar(trimws(input$xlab)))) {
+            trimws(input$xlab)
+          } else {
+            NULL
+          },
+          ylab = if (!is.null(input$ylab) &&
+            isTRUE(nzchar(trimws(input$ylab)))) {
+            trimws(input$ylab)
+          } else {
+            NULL
+          }
         )
       }),
       add_to_exports = reactive(input$add_to_exports),

@@ -11,6 +11,10 @@
 #' @param y_var A character string specifying the column name for the y-axis.
 #' @param x_unit Optional character string specifying the column name for the x-axis unit.
 #' @param y_unit Optional character string specifying the column name for the y-axis unit.
+#' @param xlab Optional character string for a custom x-axis label.
+#'   Default is `NULL` (uses the label derived from `x_var` and its unit).
+#' @param ylab Optional character string for a custom y-axis label.
+#'   Default is `NULL` (uses the label derived from `y_var` and its unit).
 #' @param color_by A character vector specifying the column(s) from the original
 #'   dataset that are used to determine the color of the lines and points.
 #' @param color_labels Optional character vector of labels for the color legend.
@@ -70,6 +74,8 @@ g_lineplot <- function(data,
                        y_var,
                        x_unit = NULL,
                        y_unit = NULL,
+                       xlab = NULL,
+                       ylab = NULL,
                        color_by,
                        color_labels = NULL,
                        facet_by = NULL,
@@ -106,8 +112,16 @@ g_lineplot <- function(data,
   data <- unit_res$data
 
   color_labels <- .resolve_color_labels(color_by, color_labels, labels_df)
-  x_lab <- .build_axis_label(x_var, x_unit, data, labels_df)
-  y_lab <- .build_axis_label(y_var, y_unit, data, labels_df, unit_override = unit_res$target)
+  x_lab <- if (!is.null(xlab) && isTRUE(nzchar(xlab))) {
+    xlab
+  } else {
+    .build_axis_label(x_var, x_unit, data, labels_df)
+  }
+  y_lab <- if (!is.null(ylab) && isTRUE(nzchar(ylab))) {
+    ylab
+  } else {
+    .build_axis_label(y_var, y_unit, data, labels_df, unit_override = unit_res$target)
+  }
   title <- "PK Concentration - Time Profile"
 
   data <- .build_tooltip(data, tooltip_vars, labels_df)

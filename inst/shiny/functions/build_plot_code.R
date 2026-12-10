@@ -145,6 +145,8 @@ build_plot_code <- function(plot_type, inputs, session) {
     "  use_time_since_last_dose = ",
     .fmt_lgl(inputs$use_time_since_last_dose), ",\n",
     "  palette = ", .fmt_chr(inputs$palette), ",\n",
+    "  xlab = ", .fmt_chr(inputs$xlab), ",\n",
+    "  ylab = ", .fmt_chr(inputs$ylab), ",\n",
     "  line_type = ", .fmt_chr(inputs$y_axis_values), "\n",
     ")"
   )
@@ -174,6 +176,8 @@ build_plot_code <- function(plot_type, inputs, session) {
     "  use_time_since_last_dose = ",
     .fmt_lgl(inputs$use_time_since_last_dose), ",\n",
     "  palette = ", .fmt_chr(inputs$palette), ",\n",
+    "  xlab = ", .fmt_chr(inputs$xlab), ",\n",
+    "  ylab = ", .fmt_chr(inputs$ylab), ",\n",
     "  line_type = ", .fmt_chr(inputs$y_axis_values), "\n",
     ")"
   )

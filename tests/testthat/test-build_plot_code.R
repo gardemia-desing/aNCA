@@ -104,12 +104,16 @@ describe(".build_individual_call", {
       show_legend = TRUE, show_dose = FALSE,
       threshold_value = NULL, x_limits = NULL, y_limits = NULL,
       use_time_since_last_dose = FALSE, palette = "default",
-      y_axis_values = "lines"
+      y_axis_values = "lines",
+      xlab = "Nominal Time",
+      ylab = "Analyte Plasma Concentration (ng/mL)"
     )
     result <- .build_individual_call(inputs)
     expect_true(grepl("aNCA::exploration_individualplot", result$call))
     expect_true(grepl("color_by = \"USUBJID\"", result$call))
     expect_true(grepl("lock_y_axis = FALSE", result$call))
+    expect_true(grepl("xlab = \"Nominal Time\"", result$call))
+    expect_true(grepl("ylab = \"Analyte Plasma Concentration", result$call))
     expect_null(result$filter_override)
   })
 })

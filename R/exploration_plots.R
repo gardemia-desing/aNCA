@@ -31,6 +31,11 @@
 #' Default is `FALSE` (time since first dose).
 #' @param line_type Character; "default" (default), "dose-normalized" to specify lines to
 #' be normalized by dose amount or "both" to include both normalized and non-normalized lines.
+#' @param xlab Optional character string for a custom x-axis label.
+#'   Default is `NULL` (uses the default label derived from the time variable and its unit).
+#' @param ylab Optional character string for a custom y-axis label.
+#'   Default is `NULL` (uses the default label derived from the concentration variable
+#'   and its unit).
 #'
 #' @returns A `ggplot` object representing the individual PK line plot.
 #' @export
@@ -51,7 +56,9 @@ exploration_individualplot <- function(
   filtering_list = NULL,
   use_time_since_last_dose = FALSE,
   show_legend = TRUE,
-  line_type = "default") {
+  line_type = "default",
+  xlab = NULL,
+  ylab = NULL) {
 
   result <- .prepare_line_type_data(
     line_type = line_type,
@@ -95,7 +102,9 @@ exploration_individualplot <- function(
     labels_df = labels_df,
     vline_var = if (show_dose) "TIME_DOSE" else NULL,
     linetype_by = linetype_by,
-    show_legend = show_legend
+    show_legend = show_legend,
+    xlab = xlab,
+    ylab = ylab
   )
 }
 
@@ -137,7 +146,9 @@ exploration_meanplot <- function(
   use_time_since_last_dose = FALSE,
   x_limits = NULL,
   y_limits = NULL,
-  line_type = "default"
+  line_type = "default",
+  xlab = NULL,
+  ylab = NULL
 ) {
 
   result <- .prepare_line_type_data(
@@ -187,7 +198,9 @@ exploration_meanplot <- function(
     labels_df = labels_df,
     vline_var = if (show_dose) "TIME_DOSE" else NULL,
     linetype_by = result$linetype_by,
-    show_legend = show_legend
+    show_legend = show_legend,
+    xlab = xlab,
+    ylab = ylab
   )
   # If there is no mean data, just return the plot
   if (nrow(mean_data) == 0) {

@@ -27,6 +27,7 @@
 ## Exploration & plots
 
 * **Exploration:** Compare original and dose-normalized profiles, customize axes and legends, and use shared facet scales with automatic conversion of compatible units (#712, #817, #818, #894, #984, #986, #988, #1424).
+* **Axis labels:** Define custom X and Y axis labels for individual and mean exploration plots, so the plots can be used directly in interim analysis slides (#739).
 * **Reusable plots:** Save named plot snapshots to ZIP, browse saved plots, and copy R code that reproduces the current exploration plot (#794, #1002, #1137, #1327).
 * **Plot display:** Fixed overlapping axis labels, ignored ticks and zero limits, blank panels, incorrect grouping labels, missing titles, and box/violin rendering (#786, #890, #1336, #1356, #1441).
 * **Mean profiles:** Corrected subject-based BLQ filtering and one-sided whiskers, restored combined concentration plots that overlay subjects by default, and explicitly truncate log-scale values and error bars at the plotting floor without changing statistics (#555, #1316, #1356, #1476).
